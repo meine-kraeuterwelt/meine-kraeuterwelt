@@ -1,6 +1,6 @@
 'use strict';
 const backupFormat='MeineKraeuterwelt-backup';
-const backupKeys=['title','type',...Object.keys(fields),'rawText'];
+const backupKeys=['title','type',...Object.keys(fields),'tags','rawText'];
 function blobToData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});}
 async function encodeRecipe(r){const result={...r,photos:[]};for(const photo of r.photos||[]){if(!(photo instanceof Blob))throw new Error('Unbekanntes Fotoformat');result.photos.push({mime:photo.type,data:await blobToData(photo)});}return result;}
 function decodeRecipe(r){if(!r||typeof r.id!=='string'||!r.id||typeof r.title!=='string'||!r.title.trim()||!types.includes(r.type)||!Array.isArray(r.photos)||!Number.isFinite(r.updated)||typeof r.favorite!=='boolean')throw new Error('Ungültiger Rezepteintrag');const result={id:r.id,updated:r.updated,favorite:r.favorite,made:r.made===true,photos:[]};for(const key of backupKeys){if(r[key]!=null&&typeof r[key]!=='string')throw new Error('Ungültiges Feld: '+key);result[key]=r[key]||'';}for(const photo of r.photos){if(!photo||typeof photo.mime!=='string'||!/^image\/[a-z0-9.+-]+$/i.test(photo.mime)||typeof photo.data!=='string'||!photo.data.startsWith('data:'+photo.mime+';base64,'))throw new Error('Ungültiges Foto');const bytes=Uint8Array.from(atob(photo.data.split(',')[1]),c=>c.charCodeAt(0));result.photos.push(new Blob([bytes],{type:photo.mime}));}return result;}
