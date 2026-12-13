@@ -78,3 +78,5 @@ main > section:not(#home) .scanbox h3,#detail > h3,#plantDetail > h3,#calendar >
 #dashboard{margin-top:18px}nav button{min-width:0}nav button span{font-size:11px;overflow-wrap:anywhere}
 
  dialog{max-width:min(90vw,420px);border:1px solid #a7b49b;border-radius:16px;padding:1.2rem;color:#254d37;background:#fffdf6}dialog button{display:block;width:100%;margin:.5rem 0}dialog::backdrop{background:#18332688}.recipe-print{display:none}@media print{@page{margin:18mm}body.printing-recipe>*:not(.recipe-print){display:none!important}body.printing-recipe .recipe-print{display:block!important;color:#243b2a;background:white;font:11pt/1.5 Georgia,serif} .recipe-print h1{font-size:24pt;color:#365641}.recipe-print h2{font-size:14pt;color:#365641;border-bottom:1px solid #b6c4ac;break-after:avoid}.recipe-print p{white-space:pre-wrap;overflow-wrap:anywhere}.recipe-print .print-brand{letter-spacing:2px;color:#526c49}}
+
+.collection-count{font-size:.82rem;margin:.35rem 0 .65rem;}
